@@ -1,0 +1,31 @@
+# Local config — contains real API keys and project IDs
+config.js
+
+# Firebase CLI local state
+.firebaserc
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Node (if you add build tools later)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor cruft
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

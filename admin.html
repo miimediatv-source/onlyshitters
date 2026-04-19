@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OnlyShitters — Admin</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  h1 {
+    font-family: 'Permanent Marker', cursive;
+    color: #d4a72c;
+    margin-bottom: 0.3rem;
+  }
+  .subtitle { color: #888; margin-bottom: 2rem; font-size: 0.85rem; }
+
+  .gate { max-width: 400px; margin: 4rem auto; }
+  .gate h1 { text-align: center; }
+  .gate .subtitle { text-align: center; }
+  .gate input {
+    width: 100%;
+    padding: 0.8rem;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .gate input:focus { outline: none; border-color: #d4a72c; }
+  .gate button {
+    width: 100%;
+    padding: 0.8rem;
+    background: #d4a72c;
+    border: none;
+    color: #1a1a1a;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .gate button:hover { background: #f0c040; }
+  .gate button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .gate .err { color: #ff6b6b; margin-top: 1rem; font-size: 0.85rem; text-align: center; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .stat {
+    background: #2a2a2a;
+    border: 1px solid #333;
+    padding: 1rem;
+  }
+  .stat-num { font-size: 2rem; color: #d4a72c; font-weight: 700; }
+  .stat-label { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #333; }
+  .tabs button {
+    background: none;
+    border: none;
+    color: #888;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    border-bottom: 2px solid transparent;
+  }
+  .tabs button.active { color: #d4a72c; border-bottom-color: #d4a72c; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid #333; vertical-align: middle; }
+  th { color: #888; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; }
+  tr:hover { background: #222; }
+  .thumb { width: 60px; height: 60px; object-fit: cover; border: 1px solid #444; cursor: pointer; }
+  .reported { background: #3a1a1a; }
+  .reported:hover { background: #4a2020; }
+  .hidden-row { opacity: 0.5; }
+  .actions { display: flex; gap: 0.4rem; }
+  .actions button {
+    padding: 0.3rem 0.6rem;
+    background: #333;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .actions button:hover { background: #444; }
+  .actions .danger { background: #5a1a1a; border-color: #7a2020; }
+  .actions .danger:hover { background: #7a2020; }
+  .actions .ok { background: #1a4a2a; border-color: #2a6a3a; }
+  .actions .ok:hover { background: #2a6a3a; }
+
+  .tag { display: inline-block; padding: 2px 6px; background: #444; color: #ccc; font-size: 0.7rem; border-radius: 2px; }
+  .tag.warn { background: #5a1a1a; color: #ffaaaa; }
+  .tag.hidden { background: #333; color: #888; }
+
+  .empty { text-align: center; padding: 3rem; color: #666; }
+
+  .signout { float: right; background: none; border: 1px solid #444; color: #888; padding: 0.4rem 0.8rem; font-family: inherit; font-size: 0.75rem; cursor: pointer; }
+  .signout:hover { color: #e0e0e0; }
+
+  .whoami { float: right; margin-right: 1rem; color: #888; font-size: 0.75rem; padding-top: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <h1>🔒 admin</h1>
+  <p class="subtitle">moderation panel — sign in</p>
+  <input type="email" id="email-input" placeholder="email" autocomplete="username" autofocus />
+  <input type="password" id="pw-input" placeholder="password" autocomplete="current-password" />
+  <button id="login-btn">sign in</button>
+  <div class="err" id="err-msg"></div>
+</div>
+
+<div id="panel" style="display:none;">
+  <span class="whoami" id="whoami"></span>
+  <button class="signout" id="signout">sign out</button>
+  <h1>onlyshitters admin</h1>
+  <p class="subtitle">moderation panel — all photos, including hidden & reported</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs">
+    <button class="active" data-filter="reported">Reported only</button>
+    <button data-filter="all">All photos</button>
+    <button data-filter="hidden">Hidden/deleted</button>
+  </div>
+
+  <div id="table-wrap"></div>
+</div>
+
+<script type="module">
+  import { firebaseConfig } from './config.js';
+
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import {
+    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+    setPersistence, browserLocalPersistence
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import {
+    getFirestore, collection, onSnapshot, query, orderBy, limit,
+    doc, updateDoc, deleteDoc
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  setPersistence(auth, browserLocalPersistence);
+
+  const gate = document.getElementById('gate');
+  const panel = document.getElementById('panel');
+  const emailInput = document.getElementById('email-input');
+  const pwInput = document.getElementById('pw-input');
+  const errMsg = document.getElementById('err-msg');
+  const loginBtn = document.getElementById('login-btn');
+
+  onAuthStateChanged(auth, user => {
+    if (user && !user.isAnonymous) {
+      document.getElementById('whoami').textContent = user.email;
+      showPanel();
+    } else {
+      showGate();
+    }
+  });
+
+  loginBtn.addEventListener('click', doLogin);
+  [emailInput, pwInput].forEach(el => el.addEventListener('keyup', e => { if (e.key === 'Enter') doLogin(); }));
+  document.getElementById('signout').addEventListener('click', () => signOut(auth));
+
+  async function doLogin() {
+    errMsg.textContent = '';
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'signing in...';
+    try {
+      await signInWithEmailAndPassword(auth, emailInput.value.trim(), pwInput.value);
+    } catch (err) {
+      console.error(err);
+      errMsg.textContent = humanError(err.code);
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'sign in';
+    }
+  }
+
+  function humanError(code) {
+    const map = {
+      'auth/invalid-email': 'That\'s not a valid email.',
+      'auth/invalid-credential': 'Wrong email or password.',
+      'auth/wrong-password': 'Wrong password.',
+      'auth/user-not-found': 'No account with that email.',
+      'auth/too-many-requests': 'Too many failed tries. Wait a bit.',
+      'auth/network-request-failed': 'Network error. Check connection.',
+    };
+    return map[code] || 'Login failed: ' + code;
+  }
+
+  function showGate() {
+    gate.style.display = 'block';
+    panel.style.display = 'none';
+    pwInput.value = '';
+  }
+
+  function showPanel() {
+    gate.style.display = 'none';
+    panel.style.display = 'block';
+    subscribe();
+  }
+
+  let allPhotos = [];
+  let filter = 'reported';
+
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      filter = b.dataset.filter;
+      renderTable();
+    });
+  });
+
+  let unsubscribe = null;
+  function subscribe() {
+    if (unsubscribe) return;
+    const q = query(collection(db, 'photos'), orderBy('createdAt', 'desc'), limit(500));
+    unsubscribe = onSnapshot(q, snap => {
+      allPhotos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderStats();
+      renderTable();
+    }, err => {
+      document.getElementById('table-wrap').innerHTML =
+        `<div class="empty">error loading: ${err.message}<br><br>check Firestore rules include your UID.</div>`;
+    });
+  }
+
+  function renderStats() {
+    const total = allPhotos.length;
+    const reported = allPhotos.filter(p => (p.reportCount || 0) > 0).length;
+    const hidden = allPhotos.filter(p => p.hidden || (p.reportCount || 0) >= 5).length;
+    const totalVotes = allPhotos.reduce((s, p) => s + (p.votes || 0), 0);
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">total photos</div></div>
+      <div class="stat"><div class="stat-num">${reported}</div><div class="stat-label">reported</div></div>
+      <div class="stat"><div class="stat-num">${hidden}</div><div class="stat-label">hidden</div></div>
+      <div class="stat"><div class="stat-num">${totalVotes.toLocaleString()}</div><div class="stat-label">total votes</div></div>
+    `;
+  }
+
+  function renderTable() {
+    let rows = [];
+    if (filter === 'reported') {
+      rows = allPhotos.filter(p => (p.reportCount || 0) > 0 && !p.hidden);
+    } else if (filter === 'hidden') {
+      rows = allPhotos.filter(p => p.hidden || (p.reportCount || 0) >= 5);
+    } else {
+      rows = allPhotos;
+    }
+
+    if (rows.length === 0) {
+      document.getElementById('table-wrap').innerHTML = `<div class="empty">nothing here 👍</div>`;
+      return;
+    }
+
+    document.getElementById('table-wrap').innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th></th><th>title</th><th>author</th><th>votes</th><th>reports</th><th>status</th><th>actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(p => {
+            const isHidden = p.hidden || (p.reportCount || 0) >= 5;
+            return `
+            <tr class="${(p.reportCount || 0) > 0 ? 'reported' : ''} ${isHidden ? 'hidden-row' : ''}">
+              <td><a href="${p.imageUrl}" target="_blank"><img class="thumb" src="${p.imageUrl}" alt=""/></a></td>
+              <td>${escapeHtml(p.title || '')}</td>
+              <td>${escapeHtml(p.author || '')}</td>
+              <td>${(p.votes || 0).toLocaleString()}</td>
+              <td>${(p.reportCount || 0) > 0 ? `<span class="tag warn">${p.reportCount}</span>` : '—'}</td>
+              <td>${isHidden ? '<span class="tag hidden">hidden</span>' : '<span class="tag">live</span>'}</td>
+              <td class="actions">
+                ${isHidden
+                  ? `<button class="ok" data-unhide="${p.id}">unhide</button>`
+                  : `<button data-hide="${p.id}">hide</button>`}
+                <button class="danger" data-delete="${p.id}">delete</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+
+    document.querySelectorAll('[data-hide]').forEach(b => b.addEventListener('click', () => hidePhoto(b.dataset.hide, true)));
+    document.querySelectorAll('[data-unhide]').forEach(b => b.addEventListener('click', () => hidePhoto(b.dataset.unhide, false)));
+    document.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () => deletePhoto(b.dataset.delete)));
+  }
+
+  async function hidePhoto(id, hide) {
+    try {
+      await updateDoc(doc(db, 'photos', id), { hidden: hide });
+    } catch (err) {
+      alert('Failed: ' + err.message);
+    }
+  }
+
+  async function deletePhoto(id) {
+    if (!confirm('Delete this photo permanently? (The Cloudinary copy will remain — delete it there separately if needed.)')) return;
+    try {
+      await deleteDoc(doc(db, 'photos', id));
+    } catch (err) {
+      alert('Failed: ' + err.message);
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+</script>
+</body>
+</html>

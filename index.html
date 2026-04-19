@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OnlyShitters</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rock+Salt&family=Shadows+Into+Light&family=Special+Elite&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --tile: #e8e4d8;
+    --tile-dark: #c8c2b0;
+    --grout: #6b6456;
+    --biro-blue: #1e3a8a;
+    --marker-black: #1a1a1a;
+    --marker-red: #a01820;
+    --piss-yellow: #d4a72c;
+    --damp: #8b7355;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    font-family: 'Kalam', cursive;
+    color: var(--marker-black);
+    position: relative;
+    overflow-x: hidden;
+    background-color: var(--tile);
+    background-image:
+      radial-gradient(ellipse at 15% 20%, rgba(139,115,85,0.25) 0%, transparent 40%),
+      radial-gradient(ellipse at 85% 75%, rgba(107,100,86,0.3) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(212,167,44,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 30% 60%, rgba(139,115,85,0.2) 0%, transparent 15%),
+      radial-gradient(circle at 70% 30%, rgba(139,115,85,0.18) 0%, transparent 12%),
+      linear-gradient(to bottom, transparent 0, transparent 79px, var(--grout) 79px, var(--grout) 81px),
+      linear-gradient(to right, transparent 0, transparent 79px, var(--grout) 79px, var(--grout) 81px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, auto, auto, auto, auto, 80px 80px, 80px 80px, 300px 300px;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.35) 100%);
+    pointer-events: none;
+    z-index: 100;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  .visitor-counter {
+    text-align: center;
+    margin: -0.5rem 0 1.5rem;
+    font-family: 'Shadows Into Light', cursive;
+    color: var(--grout);
+    font-size: 0.95rem;
+    opacity: 0.75;
+    transform: rotate(-0.5deg);
+  }
+  .visitor-counter .vc-label { margin-right: 0.4em; }
+  .visitor-counter .vc-num {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    color: var(--marker-black);
+    background: rgba(255,255,255,0.4);
+    padding: 1px 8px;
+    border: 1px solid rgba(0,0,0,0.15);
+    letter-spacing: 0.1em;
+  }
+
+  .masthead { padding: 3rem 0 2rem; text-align: center; position: relative; }
+  .masthead h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: 0.9;
+    color: var(--marker-black);
+    letter-spacing: -0.02em;
+    transform: rotate(-2deg);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15), -1px -1px 0 rgba(255,255,255,0.3);
+    display: inline-block;
+    position: relative;
+  }
+  .masthead h1 .only { color: var(--marker-black); }
+  .masthead h1 .shit { color: var(--marker-red); display: inline-block; transform: rotate(3deg); margin-left: 0.1em; }
+  .masthead h1 .shit::after {
+    content: "";
+    position: absolute;
+    width: 4px; height: 40px;
+    background: var(--marker-red);
+    bottom: -35px; right: 18%;
+    opacity: 0.7;
+    border-radius: 0 0 50% 50%;
+  }
+  .tagline {
+    font-family: 'Rock Salt', cursive;
+    color: var(--biro-blue);
+    font-size: 1rem;
+    margin-top: 2rem;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+  .sticker {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--piss-yellow);
+    color: var(--marker-black);
+    font-family: 'Permanent Marker', cursive;
+    padding: 0.5rem 1rem;
+    transform: rotate(8deg);
+    border: 2px solid var(--marker-black);
+    font-size: 0.85rem;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+  }
+
+  .scrawl-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.8rem;
+    color: var(--marker-red);
+    transform: rotate(-1.5deg);
+    display: table;
+    margin-bottom: 1.5rem;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 2px;
+  }
+
+  .winner-section { padding: 2rem 0 3rem; position: relative; }
+  .winner-frame {
+    background: rgba(255,255,255,0.6);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    transform: rotate(-0.8deg);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1), 8px 8px 30px rgba(0,0,0,0.3);
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  .winner-frame::before, .winner-frame::after {
+    content: ""; position: absolute;
+    width: 100px; height: 28px;
+    background: rgba(230, 220, 180, 0.7);
+    top: -12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .winner-frame::before { left: 40px; transform: rotate(-4deg); }
+  .winner-frame::after { right: 40px; transform: rotate(3deg); }
+
+  .winner-image { aspect-ratio: 4/3; background: #3a3025; position: relative; overflow: hidden; border: 3px solid var(--marker-black); }
+  .winner-image img { width: 100%; height: 100%; object-fit: cover; }
+  .winner-crown {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--piss-yellow);
+    color: var(--marker-black);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem; padding: 0.5rem 1rem;
+    transform: rotate(-6deg); z-index: 2;
+    border: 2px solid var(--marker-black);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+  }
+  .winner-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.05;
+    color: var(--marker-black);
+    margin-bottom: 0.8rem;
+    transform: rotate(-0.5deg);
+  }
+  .winner-meta { font-family: 'Shadows Into Light', cursive; font-size: 1.1rem; color: var(--biro-blue); margin-bottom: 1rem; }
+  .winner-blurb { font-family: 'Kalam', cursive; font-style: italic; color: var(--grout); margin-bottom: 1.5rem; }
+  .winner-votes { font-family: 'Permanent Marker', cursive; font-size: 3.5rem; color: var(--marker-red); line-height: 1; transform: rotate(-2deg); display: inline-block; }
+  .winner-votes small { font-size: 0.9rem; color: var(--biro-blue); display: block; font-family: 'Shadows Into Light', cursive; transform: rotate(2deg); margin-top: 0.3rem; }
+
+  .upload-section { padding: 3rem 0; }
+  .upload-box {
+    display: block;
+    width: 100%;
+    border: 3px dashed var(--marker-black);
+    padding: 3rem 2rem; text-align: center;
+    background: rgba(255,255,255,0.4);
+    transition: all 0.2s; cursor: pointer;
+    position: relative; transform: rotate(0.5deg);
+  }
+  .upload-box:hover { background: rgba(255,255,255,0.7); transform: rotate(0.5deg) translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(0,0,0,0.3); }
+  .upload-box.dragover { background: rgba(212,167,44,0.3); border-color: var(--marker-red); }
+  .upload-box h3 { font-family: 'Permanent Marker', cursive; font-size: 2rem; margin-bottom: 0.5rem; color: var(--marker-black); transform: rotate(-1deg); display: block; }
+  .upload-box p { font-family: 'Shadows Into Light', cursive; color: var(--biro-blue); font-size: 1.1rem; }
+  .upload-box input { display: none; }
+
+  .gallery-section { padding: 2rem 0 4rem; }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+  .gallery-header h2 { font-family: 'Permanent Marker', cursive; font-size: 2.8rem; color: var(--marker-black); transform: rotate(-1deg); }
+  .sort-controls { font-family: 'Kalam', cursive; font-size: 0.95rem; }
+  .sort-controls span { color: var(--biro-blue); margin-right: 0.4rem; font-family: 'Shadows Into Light', cursive; }
+  .sort-controls button {
+    background: rgba(255,255,255,0.5);
+    border: 2px solid var(--marker-black);
+    padding: 0.35rem 0.9rem;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem; cursor: pointer;
+    color: var(--marker-black); margin-left: 0.3rem;
+    transform: rotate(-0.5deg); transition: all 0.15s;
+  }
+  .sort-controls button:nth-child(3) { transform: rotate(0.7deg); }
+  .sort-controls button:hover { background: var(--piss-yellow); }
+  .sort-controls button.active { background: var(--marker-black); color: var(--tile); }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2.5rem; }
+  .card {
+    background: rgba(255,255,255,0.55);
+    padding: 0.8rem 0.8rem 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.12);
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+  }
+  .card:nth-child(3n+1) { transform: rotate(-1.5deg); }
+  .card:nth-child(3n+2) { transform: rotate(1.2deg); }
+  .card:nth-child(3n+3) { transform: rotate(-0.6deg); }
+  .card:hover { transform: rotate(0deg) translate(-3px, -5px) scale(1.02); box-shadow: 8px 8px 20px rgba(0,0,0,0.4); z-index: 5; }
+  .card::before {
+    content: ""; position: absolute;
+    width: 60px; height: 18px;
+    background: rgba(230, 220, 180, 0.7);
+    top: -8px; left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    box-shadow: 0 2px 3px rgba(0,0,0,0.15);
+  }
+  .card-image { aspect-ratio: 1; background: #3a3025; margin-bottom: 0.8rem; position: relative; overflow: hidden; border: 2px solid var(--marker-black); }
+  .card-image img { width: 100%; height: 100%; object-fit: cover; }
+  .card-rank {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--marker-red); color: var(--tile);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.9rem; padding: 4px 10px;
+    border: 2px solid var(--marker-black);
+    transform: rotate(6deg); z-index: 3;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .card-title { font-family: 'Permanent Marker', cursive; font-size: 1.2rem; color: var(--marker-black); margin-bottom: 0.2rem; line-height: 1.2; }
+  .card-meta { font-family: 'Shadows Into Light', cursive; font-size: 0.95rem; color: var(--biro-blue); margin-bottom: 0.8rem; }
+  .vote-row { display: flex; align-items: center; justify-content: space-between; border-top: 2px dashed rgba(0,0,0,0.2); padding-top: 0.7rem; }
+  .vote-btn {
+    background: var(--marker-black); color: var(--tile);
+    border: 2px solid var(--marker-black);
+    padding: 0.4rem 1rem;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.8rem; cursor: pointer;
+    transition: all 0.15s; transform: rotate(-1deg);
+  }
+  .vote-btn:hover { background: var(--marker-red); border-color: var(--marker-red); transform: rotate(-1deg) scale(1.05); }
+  .vote-btn.voted { background: var(--marker-red); border-color: var(--marker-red); cursor: not-allowed; }
+  .report-btn {
+    position: absolute; bottom: -8px; right: -8px;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--grout);
+    padding: 2px 8px;
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 0.75rem;
+    color: var(--grout);
+    cursor: pointer;
+    transform: rotate(-3deg);
+    opacity: 0.5;
+    transition: all 0.15s;
+  }
+  .report-btn:hover { opacity: 1; color: var(--marker-red); border-color: var(--marker-red); }
+  .report-btn.reported { background: var(--grout); color: var(--tile); opacity: 0.9; cursor: not-allowed; }
+  .vote-count { font-family: 'Permanent Marker', cursive; font-size: 1.8rem; color: var(--marker-red); line-height: 1; transform: rotate(-2deg); }
+  .vote-count small { font-family: 'Shadows Into Light', cursive; font-size: 0.75rem; color: var(--biro-blue); display: block; transform: rotate(2deg); margin-top: 0.1rem; }
+
+  .graffiti { position: fixed; font-family: 'Rock Salt', cursive; color: var(--biro-blue); opacity: 0.5; pointer-events: none; font-size: 0.85rem; line-height: 1.3; z-index: 0; }
+  .graffiti.one { top: 80px; right: 2vw; transform: rotate(-15deg); color: var(--marker-red); }
+  .graffiti.two { top: 45%; left: 1vw; transform: rotate(8deg); }
+  .graffiti.three { top: 70%; right: 1vw; transform: rotate(-8deg); color: var(--marker-black); font-family: 'Permanent Marker'; font-size: 1.1rem; }
+  .graffiti.phone { bottom: 8%; left: 1vw; transform: rotate(-3deg); color: var(--biro-blue); font-family: 'Shadows Into Light'; font-size: 1rem; }
+  .graffiti.strobe { top: 25%; left: 1vw; transform: rotate(-12deg); color: var(--marker-black); font-family: 'Permanent Marker'; font-size: 1.8rem; opacity: 0.7; text-shadow: 1px 1px 0 rgba(255,255,255,0.3); }
+
+  /* hide graffiti when viewport too narrow to accommodate side margins */
+  @media (max-width: 1300px) and (min-width: 701px) {
+    .graffiti { display: none; }
+  }
+
+  /* mobile: show a couple of smaller scrawls tucked between content */
+  @media (max-width: 700px) {
+    .graffiti { position: absolute; font-size: 0.75rem; opacity: 0.45; }
+    .graffiti.one { display: block; top: 260px; right: 5px; font-size: 0.7rem; }
+    .graffiti.two { display: block; top: auto; bottom: auto; left: auto; right: 5px; transform: rotate(6deg); font-size: 0.7rem; }
+    .graffiti.three { display: block; top: auto; right: 10px; transform: rotate(-5deg); font-size: 0.95rem; }
+    .graffiti.phone { display: block; left: 5px; right: auto; bottom: auto; font-size: 0.75rem; }
+    .graffiti.strobe { display: block; top: auto; left: auto; right: 8px; transform: rotate(-8deg); font-size: 1.1rem; opacity: 0.55; }
+    /* position each one near a different section */
+    .graffiti.one { top: 330px; }
+    .graffiti.strobe { top: 680px; right: 10px; }
+    .graffiti.phone { top: 1050px; left: 10px; }
+    .graffiti.two { top: 1400px; right: 8px; }
+    .graffiti.three { top: 1900px; right: 10px; }
+  }
+
+  footer {
+    padding: 3rem 0 2rem; margin-top: 2rem;
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 1rem; text-align: center; color: var(--grout);
+    border-top: 2px dashed rgba(0,0,0,0.25);
+  }
+  footer .small { font-family: 'Kalam', cursive; font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem; }
+
+  .kofi-wrap { margin-bottom: 2rem; }
+  .kofi-intro {
+    font-family: 'Shadows Into Light', cursive;
+    color: var(--biro-blue);
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+  .kofi-btn {
+    display: inline-block;
+    background: var(--piss-yellow);
+    color: var(--marker-black);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.1rem;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--marker-black);
+    text-decoration: none;
+    transform: rotate(-1.5deg);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    transition: all 0.15s;
+  }
+  .kofi-btn:hover {
+    transform: rotate(-1.5deg) translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+    background: #f0c040;
+  }
+
+  /* === TIP PROMPT TOAST === */
+  .tip-toast {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--tile);
+    border: 2px solid var(--marker-black);
+    padding: 1rem 1.2rem;
+    max-width: 300px;
+    transform: rotate(-1.5deg);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.4);
+    z-index: 500;
+    animation: tip-slide-in 0.4s ease-out;
+  }
+  @keyframes tip-slide-in {
+    from { transform: rotate(-1.5deg) translateX(120%); opacity: 0; }
+    to { transform: rotate(-1.5deg) translateX(0); opacity: 1; }
+  }
+  .tip-toast .close {
+    position: absolute;
+    top: 4px; right: 8px;
+    background: none; border: none;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.1rem;
+    color: var(--grout);
+    cursor: pointer;
+    line-height: 1;
+  }
+  .tip-toast .close:hover { color: var(--marker-red); }
+  .tip-toast h4 {
+    font-family: 'Permanent Marker', cursive;
+    color: var(--marker-black);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .tip-toast p {
+    font-family: 'Shadows Into Light', cursive;
+    color: var(--biro-blue);
+    font-size: 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+  .tip-toast .tip-btn {
+    display: inline-block;
+    background: var(--piss-yellow);
+    color: var(--marker-black);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--marker-black);
+    text-decoration: none;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .tip-toast .tip-btn:hover { background: #f0c040; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 rgba(0,0,0,0.4); }
+
+  @media (max-width: 500px) {
+    .tip-toast { right: 10px; left: 10px; max-width: none; bottom: 10px; }
+  }
+
+  .ph { position: relative; width: 100%; height: 100%; }
+  .placeholder-1 { background: radial-gradient(ellipse at 50% 40%, #c9b896 0%, #8b7355 40%, #3a2f22 100%); }
+  .placeholder-2 { background: radial-gradient(circle at 30% 70%, #a0c4c0 0%, #556b6a 50%, #2a3534 100%); }
+  .placeholder-3 { background: linear-gradient(170deg, #9b8b6f 0%, #5c4a32 50%, #2a2018 100%); }
+  .placeholder-4 { background: radial-gradient(ellipse at 70% 30%, #d4c4a8 0%, #8a7558 45%, #3a2f22 100%); }
+  .placeholder-5 { background: linear-gradient(200deg, #7d6342 0%, #453520 60%, #1f1810 100%); }
+  .placeholder-6 { background: radial-gradient(ellipse at 40% 60%, #b8a988 0%, #6f5d42 50%, #2e2418 100%); }
+
+  @media (max-width: 700px) {
+    .winner-frame { grid-template-columns: 1fr; }
+    .container { padding: 0 1.2rem; }
+  }
+
+  /* === CONTENT WARNING OVERLAY === */
+  .cw-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 15, 8, 0.92);
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    backdrop-filter: blur(3px);
+  }
+  .cw-box {
+    background: var(--tile);
+    border: 3px solid var(--marker-black);
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    text-align: center;
+    transform: rotate(-1deg);
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .cw-box::before, .cw-box::after {
+    content: ""; position: absolute;
+    width: 100px; height: 22px;
+    background: rgba(230, 220, 180, 0.8);
+    top: -10px;
+  }
+  .cw-box::before { left: 20px; transform: rotate(-4deg); }
+  .cw-box::after { right: 20px; transform: rotate(3deg); }
+
+  .cw-box h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    color: var(--marker-red);
+    margin-bottom: 1rem;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+  .cw-box p {
+    font-family: 'Kalam', cursive;
+    color: var(--marker-black);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+  .cw-box .small {
+    font-family: 'Shadows Into Light', cursive;
+    color: var(--biro-blue);
+    font-size: 0.9rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .cw-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .cw-btn {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    border: 2px solid var(--marker-black);
+    transition: all 0.15s;
+  }
+  .cw-btn.enter { background: var(--marker-black); color: var(--tile); transform: rotate(-1deg); }
+  .cw-btn.enter:hover { background: var(--marker-red); border-color: var(--marker-red); transform: rotate(-1deg) scale(1.05); }
+  .cw-btn.leave { background: transparent; color: var(--grout); transform: rotate(1deg); }
+  .cw-btn.leave:hover { color: var(--marker-black); border-color: var(--marker-black); }
+</style>
+</head>
+<body>
+
+<!-- CONTENT WARNING -->
+<div class="cw-overlay" id="cw-overlay">
+  <div class="cw-box">
+    <h2>⚠ oi, heads up</h2>
+    <p>this site contains user-submitted photos of toilets and, occasionally, what's been left in them.</p>
+    <p>if you don't fancy that, probably best to turn back now.</p>
+    <div class="small">you must be 18+ to continue</div>
+    <div class="cw-buttons">
+      <button class="cw-btn enter" id="cw-enter">i'm in</button>
+      <button class="cw-btn leave" id="cw-leave">nope, bye</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="graffiti one">FOR A GOOD<br/>TIME CALL<br/>↓ SEE BELOW ↓</div>
+  <div class="graffiti two">DAZ WOZ 'ERE<br/>'06</div>
+  <div class="graffiti three">BEWARE OF THE<br/>DOG 🐕</div>
+  <div class="graffiti phone">07700 900&nbsp;??? — ask 4 Kev</div>
+  <div class="graffiti strobe">Strobe woz 'ere</div>
+
+  <header class="masthead">
+    <div class="sticker">Now Washing!</div>
+    <h1><span class="only">only</span><span class="shit">SHITTERS</span></h1>
+    <div class="tagline">~ the gallery nobody asked for ~</div>
+  </header>
+
+  <div class="visitor-counter" id="visitor-counter">
+    <span class="vc-label">visitors:</span>
+    <span class="vc-num" id="vc-num">—</span>
+  </div>
+
+  <section class="winner-section">
+    <span class="scrawl-label">★ most voted ★</span>
+    <div class="winner-frame" id="winner-frame">
+      <div class="winner-image">
+        <div class="winner-crown">👑 CHAMPION</div>
+        <div class="ph placeholder-1" id="winner-image"></div>
+      </div>
+      <div>
+        <div class="winner-title" id="winner-title">loading...</div>
+        <div class="winner-meta" id="winner-meta">—</div>
+        <p class="winner-blurb" id="winner-blurb">checking the votes...</p>
+        <div class="winner-votes">
+          <span id="winner-vote-count">0</span>
+          <small>votes this month</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="upload-section">
+    <span class="scrawl-label">✎ submit yours ✎</span>
+    <label class="upload-box" for="file-input">
+      <h3>Drop a photo here</h3>
+      <p>or tap to select — JPG / PNG / up to 10MB</p>
+      <input type="file" id="file-input" accept="image/*" />
+    </label>
+  </section>
+
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <h2>the gallery</h2>
+      <div class="sort-controls">
+        <span>sort:</span>
+        <button class="active" data-sort="votes">Most Poopular</button>
+        <button data-sort="recent">Newest</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="kofi-wrap">
+      <p class="kofi-intro">running costs money (cloudinary, hosting, dignity)</p>
+      <a class="kofi-btn" href="https://ko-fi.com/mrfixitnow" target="_blank" rel="noopener">
+        ☕ buy us a loo roll
+      </a>
+    </div>
+    onlyshitters &middot; 2026 &middot; please wash yer hands
+    <div class="small">Mr Fix-IT</div>
+  </div>
+</footer>
+
+<script type="module">
+  // ============================================
+  //  CONTENT WARNING
+  // ============================================
+  (function contentWarning() {
+    const overlay = document.getElementById('cw-overlay');
+    if (localStorage.getItem('os_cw_accepted') === 'yes') {
+      overlay.remove();
+      return;
+    }
+    document.body.style.overflow = 'hidden'; // lock scroll until accepted
+    document.getElementById('cw-enter').addEventListener('click', () => {
+      localStorage.setItem('os_cw_accepted', 'yes');
+      overlay.remove();
+      document.body.style.overflow = '';
+    });
+    document.getElementById('cw-leave').addEventListener('click', () => {
+      window.location.href = 'https://www.google.com';
+    });
+  })();
+
+  // ============================================
+  //  VISITOR COUNTER (fake-but-fun)
+  //  Starts at a plausible base, ticks up slightly on each visit.
+  //  Shared across all browsers via a fixed start date + time-based growth.
+  // ============================================
+  (function visitorCounter() {
+    const startDate = new Date('2026-04-19T00:00:00Z').getTime();
+    const baseCount = 1337; // plausible launch-day starting number
+    const growthPerDay = 47; // average fake visitors added per day globally
+    const jitterSeed = (Date.now() / 1000 / 60 / 5) | 0; // changes every 5 min
+
+    const daysSinceStart = Math.max(0, (Date.now() - startDate) / 86400000);
+    const globalFake = Math.floor(baseCount + daysSinceStart * growthPerDay + (jitterSeed % 13));
+
+    // Bump for each visit by this browser
+    const myVisits = parseInt(localStorage.getItem('os_visits') || '0', 10);
+    localStorage.setItem('os_visits', String(myVisits + 1));
+
+    const display = globalFake + myVisits;
+
+    // Animate ticker up
+    const el = document.getElementById('vc-num');
+    if (!el) return;
+    const duration = 1200;
+    const start = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.floor(display * eased);
+      el.textContent = val.toLocaleString();
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // ============================================
+  //  CONFIG — loaded from ./config.js (gitignored)
+  //  See config.example.js for the shape.
+  // ============================================
+  import { firebaseConfig, CLOUDINARY_CLOUD, CLOUDINARY_PRESET } from './config.js';
+  const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`;
+
+  // ============================================
+  //  FIREBASE SDK (via CDN, no build step)
+  // ============================================
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getAuth, signInAnonymously, onAuthStateChanged }
+    from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import {
+    getFirestore, collection, addDoc, onSnapshot, query, orderBy, where,
+    doc, getDoc, runTransaction, serverTimestamp, Timestamp, limit
+  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ============================================
+  //  STATE
+  // ============================================
+  let currentUser = null;
+  let photos = [];
+  let currentSort = 'votes';
+
+  const uploadBox = document.querySelector('.upload-box');
+  const uploadHeading = uploadBox.querySelector('h3');
+  const uploadSubtext = uploadBox.querySelector('p');
+  const originalHeading = uploadHeading.textContent;
+  const originalSubtext = uploadSubtext.textContent;
+  const fileInput = document.getElementById('file-input');
+
+  // ============================================
+  //  AUTH — sign in anonymously, get a stable ID
+  // ============================================
+  onAuthStateChanged(auth, user => {
+    if (user) {
+      currentUser = user;
+      console.log('Signed in as', user.uid);
+      subscribeToPhotos();
+    }
+  });
+  signInAnonymously(auth).catch(err => {
+    console.error('Auth failed:', err);
+    alert('Could not sign in. Voting will not work.');
+  });
+
+  // ============================================
+  //  LIVE PHOTO FEED — updates in real-time
+  // ============================================
+  const REPORT_THRESHOLD = 5; // photos with this many reports get hidden
+
+  function subscribeToPhotos() {
+    const q = query(collection(db, 'photos'), orderBy('createdAt', 'desc'), limit(200));
+    onSnapshot(q, snapshot => {
+      const all = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      // hide: explicitly deleted (hidden=true) OR hit report threshold
+      photos = all.filter(p => !p.hidden && (p.reportCount || 0) < REPORT_THRESHOLD);
+      render();
+      updateWinner();
+    }, err => {
+      console.error('Firestore listen failed:', err);
+    });
+  }
+
+  // ============================================
+  //  RENDER GALLERY
+  // ============================================
+  function render() {
+    const gallery = document.getElementById('gallery');
+    if (photos.length === 0) {
+      gallery.innerHTML = `<p style="grid-column:1/-1;text-align:center;font-family:'Shadows Into Light',cursive;color:var(--grout);font-size:1.2rem;padding:2rem;">no photos yet — be the first to submit one ↑</p>`;
+      return;
+    }
+
+    const sorted = [...photos].sort((a, b) => {
+      if (currentSort === 'votes') return (b.votes || 0) - (a.votes || 0);
+      return (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0);
+    });
+
+    gallery.innerHTML = sorted.map((p, i) => {
+      const voted = (p.voters || []).includes(currentUser?.uid);
+      const reported = (p.reporters || []).includes(currentUser?.uid);
+      return `
+      <div class="card">
+        <div class="card-image">
+          ${currentSort === 'votes' && i < 3 ? `<div class="card-rank">#${i + 1}</div>` : ''}
+          <img src="${p.imageUrl}" alt="${escapeHtml(p.title)}" loading="lazy" />
+        </div>
+        <div class="card-title">"${escapeHtml(p.title)}"</div>
+        <div class="card-meta">— ${escapeHtml(p.author)}, ${formatDate(p.createdAt)}</div>
+        <div class="vote-row">
+          <div class="vote-count">${(p.votes || 0).toLocaleString()}<small>votes</small></div>
+          <button class="vote-btn ${voted ? 'voted' : ''}" data-id="${p.id}">
+            ${voted ? '✓ voted' : '▲ vote'}
+          </button>
+        </div>
+        <button class="report-btn ${reported ? 'reported' : ''}" data-report-id="${p.id}" title="Report this photo">
+          ${reported ? 'reported' : '⚑ report'}
+        </button>
+      </div>`;
+    }).join('');
+
+    gallery.querySelectorAll('.vote-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleVote(btn.dataset.id));
+    });
+    gallery.querySelectorAll('.report-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleReport(btn.dataset.reportId));
+    });
+  }
+
+  // ============================================
+  //  WINNER — highest votes in current month
+  // ============================================
+  function updateWinner() {
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const monthPhotos = photos.filter(p => {
+      const d = p.createdAt?.toDate?.();
+      return d && d >= startOfMonth;
+    });
+
+    const winner = monthPhotos.sort((a, b) => (b.votes || 0) - (a.votes || 0))[0];
+
+    const img = document.getElementById('winner-image');
+    const title = document.getElementById('winner-title');
+    const meta = document.getElementById('winner-meta');
+    const blurb = document.getElementById('winner-blurb');
+    const count = document.getElementById('winner-vote-count');
+    const frame = document.getElementById('winner-frame');
+
+    if (!winner) {
+      title.textContent = 'no winner yet';
+      meta.textContent = 'nothing submitted this month';
+      blurb.textContent = 'be the first — upload a photo and rack up some votes.';
+      count.textContent = '0';
+      img.style.display = 'block';
+      img.className = 'ph placeholder-1';
+      img.innerHTML = '';
+      return;
+    }
+
+    title.textContent = `"${winner.title}"`;
+    meta.textContent = `by ${winner.author} — ${formatDate(winner.createdAt, true)}`;
+    blurb.textContent = (winner.votes || 0) > 0
+      ? 'currently leading the pack. can you knock them off?'
+      : 'first submission of the month. fancy trying to beat them?';
+    count.textContent = (winner.votes || 0).toLocaleString();
+
+    img.className = '';
+    img.style.cssText = 'width:100%;height:100%;background-image:url(' + winner.imageUrl + ');background-size:cover;background-position:center;';
+  }
+
+  // ============================================
+  //  VOTE — atomic transaction, one per user per photo
+  // ============================================
+  async function handleVote(photoId) {
+    if (!currentUser) { alert('Not signed in yet — wait a sec and try again.'); return; }
+
+    const ref = doc(db, 'photos', photoId);
+    try {
+      await runTransaction(db, async tx => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) throw new Error('Photo gone');
+        const data = snap.data();
+        const voters = data.voters || [];
+        if (voters.includes(currentUser.uid)) return; // already voted, no-op
+        tx.update(ref, {
+          votes: (data.votes || 0) + 1,
+          voters: [...voters, currentUser.uid],
+        });
+      });
+      showTipToast('vote');
+    } catch (err) {
+      console.error('Vote failed:', err);
+      alert('Vote failed — try again.');
+    }
+  }
+
+  // ============================================
+  //  REPORT — one per user per photo
+  // ============================================
+  async function handleReport(photoId) {
+    if (!currentUser) { alert('Not signed in yet — wait a sec.'); return; }
+    if (!confirm('Report this photo as inappropriate? This will hide it if enough people agree.')) return;
+
+    const ref = doc(db, 'photos', photoId);
+    try {
+      await runTransaction(db, async tx => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const reporters = data.reporters || [];
+        if (reporters.includes(currentUser.uid)) return; // already reported
+        tx.update(ref, {
+          reportCount: (data.reportCount || 0) + 1,
+          reporters: [...reporters, currentUser.uid],
+        });
+      });
+    } catch (err) {
+      console.error('Report failed:', err);
+      alert('Report failed — try again.');
+    }
+  }
+
+  // ============================================
+  //  UPLOAD — Cloudinary → Firestore
+  // ============================================
+  async function handleFile(file) {
+    if (!currentUser) { alert('Not signed in yet — wait a sec.'); return; }
+    if (!file.type.startsWith('image/')) { alert('That\'s not an image, mate.'); return; }
+    if (file.size > 10 * 1024 * 1024) { alert('File is over 10MB — too big.'); return; }
+
+    const title = (prompt('Give it a title:', '') || '').trim().slice(0, 80);
+    if (!title) return;
+    const author = (prompt('Your nickname (or leave blank for anonymous):', '') || '').trim().slice(0, 30) || 'anonymous';
+
+    uploadHeading.textContent = 'Uploading…';
+    uploadSubtext.textContent = '0%';
+
+    try {
+      const url = await uploadToCloudinary(file, pct => {
+        uploadSubtext.textContent = pct + '%';
+      });
+
+      uploadSubtext.textContent = 'saving...';
+      await addDoc(collection(db, 'photos'), {
+        title, author,
+        imageUrl: url,
+        votes: 0,
+        voters: [],
+        uploaderId: currentUser.uid,
+        createdAt: serverTimestamp(),
+      });
+
+      uploadHeading.textContent = '✓ Uploaded!';
+      uploadSubtext.textContent = 'scroll down to see it';
+      showTipToast('upload');
+      setTimeout(() => {
+        uploadHeading.textContent = originalHeading;
+        uploadSubtext.textContent = originalSubtext;
+      }, 3000);
+    } catch (err) {
+      console.error(err);
+      uploadHeading.textContent = '✗ Upload failed';
+      uploadSubtext.textContent = 'check console';
+      setTimeout(() => {
+        uploadHeading.textContent = originalHeading;
+        uploadSubtext.textContent = originalSubtext;
+      }, 4000);
+    } finally {
+      fileInput.value = '';
+    }
+  }
+
+  function uploadToCloudinary(file, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('upload_preset', CLOUDINARY_PRESET);
+      xhr.upload.addEventListener('progress', e => {
+        if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+      });
+      xhr.addEventListener('load', () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { resolve(JSON.parse(xhr.responseText).secure_url); }
+          catch { reject(new Error('Bad response')); }
+        } else reject(new Error('Cloudinary ' + xhr.status + ': ' + xhr.responseText));
+      });
+      xhr.addEventListener('error', () => reject(new Error('Network error')));
+      xhr.open('POST', CLOUDINARY_URL);
+      xhr.send(fd);
+    });
+  }
+
+  // ============================================
+  //  HELPERS & EVENT WIRING
+  // ============================================
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // ============================================
+  //  TIP PROMPT — shown once per session after an action
+  // ============================================
+  let tipShown = sessionStorage.getItem('os_tip_shown') === 'yes';
+  const tipMessages = {
+    vote: { h: 'nice one!', p: 'vote counted. running this site ain\'t free — chuck us a bit?' },
+    upload: { h: 'photo\'s up!', p: 'thanks for contributing. keep the lights on?' },
+  };
+  function showTipToast(kind = 'vote') {
+    if (tipShown) return;
+    tipShown = true;
+    sessionStorage.setItem('os_tip_shown', 'yes');
+
+    const msg = tipMessages[kind] || tipMessages.vote;
+    const toast = document.createElement('div');
+    toast.className = 'tip-toast';
+    toast.innerHTML = `
+      <button class="close" aria-label="close">✕</button>
+      <h4>${msg.h}</h4>
+      <p>${msg.p}</p>
+      <a class="tip-btn" href="https://ko-fi.com/mrfixitnow" target="_blank" rel="noopener">☕ buy us a loo roll</a>
+    `;
+    document.body.appendChild(toast);
+    toast.querySelector('.close').addEventListener('click', () => toast.remove());
+    setTimeout(() => toast.remove(), 15000); // auto-dismiss after 15s
+  }
+  function formatDate(ts, withYear = false) {
+    if (!ts) return '';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    const opts = withYear
+      ? { month: 'short', year: '2-digit' }
+      : { day: 'numeric', month: 'short' };
+    return d.toLocaleDateString('en-GB', opts).toLowerCase();
+  }
+
+  document.querySelectorAll('.sort-controls button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sort-controls button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSort = btn.dataset.sort;
+      render();
+    });
+  });
+
+  ['dragover', 'dragenter'].forEach(e => uploadBox.addEventListener(e, ev => { ev.preventDefault(); uploadBox.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach(e => uploadBox.addEventListener(e, ev => { ev.preventDefault(); uploadBox.classList.remove('dragover'); }));
+  uploadBox.addEventListener('drop', ev => { const f = ev.dataTransfer.files[0]; if (f) handleFile(f); });
+  fileInput.addEventListener('change', ev => { const f = ev.target.files[0]; if (f) handleFile(f); });
+
+  // initial empty render until Firestore fires
+  render();
+</script>
+</body>
+</html>

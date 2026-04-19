@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Replace with your admin's Firebase Auth UID.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'YOUR_ADMIN_UID_HERE';
+    }
+
+    match /photos/{photoId} {
+      allow read: if true;
+
+      // CREATE — signed in, sensible fields, zero votes, empty voters
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(
+             ['title','author','imageUrl','votes','voters','uploaderId','createdAt']
+           )
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.author is string
+        && request.resource.data.author.size() > 0
+        && request.resource.data.author.size() <= 30
+        && request.resource.data.imageUrl is string
+        && request.resource.data.imageUrl.matches('https://res.cloudinary.com/.*')
+        && request.resource.data.votes == 0
+        && request.resource.data.voters == []
+        && request.resource.data.uploaderId == request.auth.uid;
+
+      // UPDATE — VOTE
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['votes','voters'])
+        && request.resource.data.votes == resource.data.votes + 1
+        && !(request.auth.uid in resource.data.voters)
+        && request.resource.data.voters == resource.data.voters.concat([request.auth.uid]);
+
+      // UPDATE — FIRST REPORT
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['reportCount','reporters'])
+        && !('reportCount' in resource.data)
+        && request.resource.data.reportCount == 1
+        && request.resource.data.reporters == [request.auth.uid];
+
+      // UPDATE — SUBSEQUENT REPORTS
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['reportCount','reporters'])
+        && 'reportCount' in resource.data
+        && request.resource.data.reportCount == resource.data.reportCount + 1
+        && !(request.auth.uid in resource.data.reporters)
+        && request.resource.data.reporters == resource.data.reporters.concat([request.auth.uid]);
+
+      // UPDATE — ADMIN HIDE/UNHIDE
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['hidden']);
+
+      // DELETE — admin only
+      allow delete: if isAdmin();
+    }
+  }
+}

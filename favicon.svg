@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- cream tile background -->
+  <rect width="64" height="64" rx="10" fill="#e8e4d8"/>
+
+  <!-- tile grout line (subtle) -->
+  <line x1="0" y1="32" x2="64" y2="32" stroke="#6b6456" stroke-width="0.5" opacity="0.3"/>
+  <line x1="32" y1="0" x2="32" y2="64" stroke="#6b6456" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- toilet body -->
+  <!-- cistern (rectangle at top) -->
+  <rect x="16" y="10" width="32" height="16" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+
+  <!-- flush button -->
+  <circle cx="32" cy="18" r="2" fill="#1a1a1a"/>
+
+  <!-- bowl (rounded) -->
+  <path d="M 18 28 
+           L 46 28 
+           L 44 44 
+           Q 44 52, 32 52
+           Q 20 52, 20 44 
+           Z" 
+        fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- inner bowl shadow -->
+  <ellipse cx="32" cy="38" rx="10" ry="6" fill="#c8c2b0" opacity="0.6"/>
+
+  <!-- seat line -->
+  <path d="M 18 28 L 46 28" stroke="#1a1a1a" stroke-width="1.5"/>
+
+  <!-- base -->
+  <rect x="22" y="52" width="20" height="3" fill="#1a1a1a"/>
+
+  <!-- little red accent scrawl (optional tiny graffiti nod) -->
+  <path d="M 50 5 L 55 10" stroke="#a01820" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 55 5 L 50 10" stroke="#a01820" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+</svg>
